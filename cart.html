@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <div id="cartContainer"></div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        
+
+        function addtolist() {
+            var container = document.getElementById("cartContainer");
+            container.innerHTML = "";
+            cart.map((el, i) => {
+                
+                if (!el.quantity || el.quantity < 1) {
+                    el.quantity = 1;
+                }
+
+                let div = document.createElement("div");
+
+                let image = document.createElement("img");
+                image.src = el.img;
+                image.style.width = "100px";
+                image.style.height = "100px";
+                image.style.objectFit = "cover";
+
+                var name = document.createElement("h3");
+                name.textContent = el.name;
+
+                var price = document.createElement("p");
+                price.textContent = "Price: " + (el.price * el.quantity);
+
+                var qty = document.createElement("p");
+                qty.textContent = "Quantity: " + el.quantity;
+
+                var incbtn = document.createElement("button");
+                incbtn.textContent = "Add";
+                incbtn.addEventListener("click", function () {
+                    el.quantity++;
+                    updateCart();
+                    addtolist();
+                });
+
+                var decbtn = document.createElement("button");
+                decbtn.textContent = "Remove";
+                decbtn.addEventListener("click", function () {
+                    if (el.quantity > 1) {
+                        el.quantity--;
+                        updateCart();
+                        addtolist();
+                    }
+                });
+
+                var delbtn = document.createElement("button");
+                delbtn.textContent = "Delete";
+                delbtn.addEventListener("click", function () {
+                    cart.splice(i, 1);
+                    updateCart();
+                    addtolist();
+                });
+
+                div.append(image, name, price, qty, incbtn, decbtn, delbtn);
+                container.append(div);
+            });
+        }
+
+        function updateCart() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+
+        addtolist();
+    </script>
+</body>
+</html>
